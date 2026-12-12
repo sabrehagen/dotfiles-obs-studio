@@ -1,0 +1,13 @@
+{
+  "cameras": {
+    "B6EF0534": {
+      "input": "Brio Left - B6EF0534",
+      "microphone": "Brio Left Microphone",
+      "zoom": 150
+    },
+    "97B13EC5": {
+      "input": "Brio Right - 97B13EC5",
+      "zoom": 250
+    }
+  }
+}
