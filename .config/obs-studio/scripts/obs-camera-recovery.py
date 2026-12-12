@@ -5,7 +5,6 @@ Run as root inside the desktop container. Only cameras explicitly listed in
 the JSON configuration are managed. OBS must expose its local WebSocket API.
 """
 
-import argparse
 import asyncio
 import fcntl
 import grp
@@ -158,14 +157,11 @@ async def watch(config_path):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("config", type=Path)
-    args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     with open("/run/obs-camera-recovery.lock", "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         try:
-            asyncio.run(watch(args.config))
+            asyncio.run(watch(Path(__file__).resolve().parent.parent / "camera-recovery.json"))
         except KeyboardInterrupt:
             logging.info("Recovery watcher stopped")
 
